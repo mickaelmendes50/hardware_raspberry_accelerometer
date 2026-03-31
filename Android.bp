@@ -1,0 +1,14 @@
+cc_library_shared {
+    name: "libacelerometro_hal_donut",
+    srcs: ["AcelerometroHAL.cpp"],
+    vendor: true,
+    cflags: ["-Wall", "-Werror"],
+    export_include_dirs: ["."],
+}
+cc_binary {
+    name: "acelerometro_donut",
+    srcs: ["acelerometro_cli.cpp"],
+    vendor: true,
+    shared_libs: ["libacelerometro_hal_donut"],
+    cflags: ["-Wall", "-Werror"],
+}
