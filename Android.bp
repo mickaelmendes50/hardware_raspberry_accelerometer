@@ -1,0 +1,37 @@
+aidl_interface {
+    name: "accel_aidl_donut",
+    srcs: ["aidl/com/android/accel_donut/IAccel.aidl"],
+    local_include_dir: "aidl",
+    owner: "donut",
+    unstable: true,
+    backend: {
+        cpp: {
+            enabled: true,
+        },
+        ndk: {
+            enabled: true, 
+        },
+        java: {
+            enabled: true, 
+        },
+    },
+}
+
+cc_binary {
+    name: "accel_daemon_donut",
+    srcs: [
+        "src/accel_daemon_donut.cpp",
+    ],
+    shared_libs: [
+        "libacelerometro_hal_donut",
+        "libbase",
+        "liblog",
+        "libbinder_ndk", 
+        "accel_aidl_donut-ndk",
+    ],
+    init_rc: ["accel_donut.rc"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
